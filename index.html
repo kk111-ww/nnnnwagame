@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>奶娃大作战 · 黄澄澄的奶娃对战小游戏</title>
+  <meta name="description" content="奶娃大作战：奶娃、牛来、水豚噜噜与美团袋鼠，四个黄澄澄的小家伙在奶油房间里同屏对战。单人挑战或双人对战，先赢两局就获胜！">
+  <meta name="theme-color" content="#ffd75e">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8D%BC%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/style.css?v=5">
+</head>
+<body>
+  <div class="bg-decor" aria-hidden="true">
+    <span class="blob blob-a"></span>
+    <span class="blob blob-b"></span>
+    <span class="blob blob-c"></span>
+    <span class="bg-emoji bg-emoji-a">🍼</span>
+    <span class="bg-emoji bg-emoji-b">🧸</span>
+    <span class="bg-emoji bg-emoji-c">✨</span>
+    <span class="bg-emoji bg-emoji-d">🍯</span>
+  </div>
+
+  <main class="page">
+    <header class="topbar">
+      <div class="mini-brand">
+        <span class="brand-bottle" aria-hidden="true">🍼</span>
+        <span class="mini-brand-text">奶娃大作战</span>
+        <span class="mini-brand-sub">MILK BABY BATTLE</span>
+      </div>
+      <div class="top-actions">
+        <button id="soundBtn" class="icon-btn sound-btn" type="button" aria-label="开关声音" title="开关声音">
+          <span id="soundIcon">🔊</span>
+        </button>
+      </div>
+    </header>
+
+    <button id="mobileSoundBtn" class="icon-btn mobile-sound-btn" type="button" aria-label="开关声音" title="开关声音">
+      <span id="mobileSoundIcon">🔊</span>
+    </button>
+
+    <section class="game-shell" id="gameShell">
+      <div class="stage-wrap">
+        <canvas id="stage" width="1280" height="720" aria-label="奶娃对战游戏画面">
+          你的浏览器不支持 Canvas，请换一个更可爱的浏览器～
+        </canvas>
+
+        <div class="hud hidden" id="hud">
+          <div class="hud-side hud-p1">
+            <div class="hud-avatar"><canvas id="hudP1Avatar" width="160" height="160"></canvas></div>
+            <div class="hud-main">
+              <div class="hud-name-row">
+                <span class="hud-name" id="hudP1Name">奶娃</span>
+                <span class="hud-tag tag-p1">P1</span>
+              </div>
+              <div class="hp-track">
+                <div class="hp-ghost" id="hudP1Ghost"></div>
+                <div class="hp-fill fill-p1" id="hudP1Hp"></div>
+                <span class="hp-text" id="hudP1HpText">100</span>
+              </div>
+              <div class="energy-row">
+                <div class="energy-track">
+                  <div class="energy-fill" id="hudP1Energy"></div>
+                </div>
+                <span class="energy-ready" id="hudP1Ready">大招</span>
+              </div>
+            </div>
+            <div class="win-dots" id="hudP1Dots" aria-label="玩家一胜局">
+              <i></i><i></i>
+            </div>
+          </div>
+
+          <div class="hud-center">
+            <div class="round-chip" id="hudRound">第 1 局</div>
+            <div class="timer" id="hudTimer">60</div>
+            <div class="timer-caption">秒</div>
+          </div>
+
+          <div class="hud-side hud-p2">
+            <div class="win-dots" id="hudP2Dots" aria-label="玩家二胜局">
+              <i></i><i></i>
+            </div>
+            <div class="hud-main">
+              <div class="hud-name-row">
+                <span class="hud-tag tag-p2">P2</span>
+                <span class="hud-name" id="hudP2Name">牛来</span>
+              </div>
+              <div class="hp-track">
+                <div class="hp-ghost" id="hudP2Ghost"></div>
+                <div class="hp-fill fill-p2" id="hudP2Hp"></div>
+                <span class="hp-text" id="hudP2HpText">100</span>
+              </div>
+              <div class="energy-row">
+                <div class="energy-track">
+                  <div class="energy-fill" id="hudP2Energy"></div>
+                </div>
+                <span class="energy-ready" id="hudP2Ready">大招</span>
+              </div>
+            </div>
+            <div class="hud-avatar"><canvas id="hudP2Avatar" width="160" height="160"></canvas></div>
+          </div>
+        </div>
+
+        <!-- 首页 -->
+        <div class="screen screen-home active" id="screenHome">
+          <div class="home-inner">
+            <div class="eyebrow">MILK BABY BATTLE</div>
+            <h1 class="logo">
+              <span class="logo-char c1">奶</span><span class="logo-char c2">娃</span>
+              <span class="logo-char c3 accent">大</span><span class="logo-char c4 accent">作</span><span class="logo-char c5 accent">战</span>
+            </h1>
+            <p class="tagline">奶瓶一挥，天下无敌！<br>黄澄澄的小家伙们，今天也要认真打架。</p>
+            <div class="mode-row">
+              <button class="btn btn-primary btn-big mode-btn" type="button" data-mode="1p">
+                <span class="btn-emoji" aria-hidden="true">🐮</span>
+                <span class="btn-copy"><strong>单人挑战</strong><small>和聪明电脑对手过招</small></span>
+                <span class="btn-arrow" aria-hidden="true">→</span>
+              </button>
+              <button class="btn btn-secondary btn-big mode-btn" type="button" data-mode="2p">
+                <span class="btn-emoji" aria-hidden="true">🦘</span>
+                <span class="btn-copy"><strong>双人对战</strong><small>同屏互殴，友谊第一</small></span>
+                <span class="btn-arrow" aria-hidden="true">→</span>
+              </button>
+            </div>
+            <div class="home-links">
+              <button class="link-btn" type="button" id="helpBtn">🍼 怎么玩？</button>
+              <span class="link-dot">·</span>
+              <span>先赢下 2 局就获胜</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 选人 -->
+        <div class="screen screen-select" id="screenSelect">
+          <div class="panel select-panel">
+            <div class="panel-head">
+              <button class="icon-btn back-btn" type="button" data-back="home" aria-label="返回首页" title="返回首页">‹</button>
+              <div class="panel-title">
+                <div class="eyebrow">CHOOSE YOUR BABY</div>
+                <h2>挑一个小家伙出战</h2>
+              </div>
+              <span class="panel-spacer"></span>
+            </div>
+            <div class="pickers">
+              <div class="picker">
+                <div class="picker-head">
+                  <span class="picker-badge badge-p1">P1</span>
+                  <span id="pickerP1Label">玩家一</span>
+                </div>
+                <div class="cards" id="cardsP1"></div>
+              </div>
+              <div class="vs-badge" aria-hidden="true"><span>VS</span></div>
+              <div class="picker">
+                <div class="picker-head">
+                  <span class="picker-badge badge-p2">P2</span>
+                  <span id="pickerP2Label">玩家二</span>
+                </div>
+                <div class="cards" id="cardsP2"></div>
+              </div>
+            </div>
+            <div class="select-footer">
+              <div class="selected-summary" id="selectedSummary">奶娃 <span class="mini-vs">VS</span> 牛来</div>
+              <button class="btn btn-primary btn-fight" type="button" id="startFightBtn">开 战 ！</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 玩法 -->
+        <div class="screen screen-help" id="screenHelp">
+          <div class="panel help-panel">
+            <div class="panel-head">
+              <button class="icon-btn back-btn" type="button" data-back="home" aria-label="返回首页" title="返回首页">‹</button>
+              <div class="panel-title">
+                <div class="eyebrow">HOW TO PLAY</div>
+                <h2>小家伙作战手册</h2>
+              </div>
+              <span class="panel-spacer"></span>
+            </div>
+            <div class="help-grid">
+              <div class="help-card">
+                <h3><span>🎮</span> 玩家一</h3>
+                <ul class="key-list">
+                  <li><span class="keys"><kbd>A</kbd><kbd>D</kbd></span><span>左右移动</span></li>
+                  <li><span class="keys"><kbd>W</kbd></span><span>跳跃 / 二段跳</span></li>
+                  <li><span class="keys"><kbd>S</kbd></span><span>抱头防御 / 完美防御</span></li>
+                  <li><span class="keys"><kbd>F</kbd></span><span>奶瓶三段连击</span></li>
+                  <li><span class="keys"><kbd>G</kbd></span><span>发射奶弹</span></li>
+                  <li><span class="keys"><kbd>R</kbd></span><span>超级奶炮</span></li>
+                </ul>
+              </div>
+              <div class="help-card">
+                <h3><span>🎮</span> 玩家二</h3>
+                <ul class="key-list">
+                  <li><span class="keys"><kbd>←</kbd><kbd>→</kbd></span><span>左右移动</span></li>
+                  <li><span class="keys"><kbd>↑</kbd></span><span>跳跃 / 二段跳</span></li>
+                  <li><span class="keys"><kbd>↓</kbd></span><span>抱头防御 / 完美防御</span></li>
+                  <li><span class="keys"><kbd>K</kbd></span><span>奶瓶三段连击</span></li>
+                  <li><span class="keys"><kbd>L</kbd></span><span>发射奶弹</span></li>
+                  <li><span class="keys"><kbd>O</kbd></span><span>超级奶炮</span></li>
+                </ul>
+              </div>
+              <div class="help-card rules-card">
+                <h3><span>📜</span> 作战规则</h3>
+                <ul class="rule-list">
+                  <li>先赢下 <strong>2 局</strong> 的小家伙获得最终胜利。</li>
+                  <li>每局 60 秒，时间到则剩余血量多的一方获胜。</li>
+                  <li>敲中对手或成功防御都能积攒奶量。</li>
+                  <li>奶量满格时，按大招键放出超级奶炮！</li>
+                  <li>长按 <kbd>S</kbd> / <kbd>↓</kbd> 抱住奶瓶防御，伤害减半。</li>
+                </ul>
+              </div>
+            </div>
+            <div class="help-tip">💡 <strong>进阶技巧</strong>：双击 A / D（← / →）冲刺 · 空中再按跳跃二段跳 · 连按 F / K 打三段连击 · 在对方出手瞬间防御触发完美防御。</div>
+            <div class="help-footer">
+              <button class="btn btn-secondary" type="button" data-back="home">知道啦</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 暂停 -->
+        <div class="screen screen-pause" id="screenPause">
+          <div class="panel pause-panel">
+            <div class="pause-bottle" aria-hidden="true">🍼</div>
+            <div class="eyebrow">TAKE A BREATH</div>
+            <h2>小家伙休息中…</h2>
+            <p class="pause-sub">喝口奶再继续吧</p>
+            <div class="pause-actions">
+              <button class="btn btn-primary" type="button" id="resumeBtn">继续对战</button>
+              <button class="btn btn-secondary" type="button" id="restartBtn">重新开战</button>
+              <button class="btn btn-ghost" type="button" id="quitBtn">回到首页</button>
+            </div>
+            <p class="pause-hint">按 <kbd>Esc</kbd> 也可以继续</p>
+          </div>
+        </div>
+
+        <!-- 结算 -->
+        <div class="screen screen-result" id="screenResult">
+          <div class="panel result-panel">
+            <div class="result-crown" aria-hidden="true">👑</div>
+            <div class="eyebrow">WINNER</div>
+            <h2 id="resultTitle">奶娃 获胜！</h2>
+            <p class="result-sub" id="resultSub">本场比分 2 : 0</p>
+            <div class="result-portrait"><canvas id="resultAvatar" width="240" height="240"></canvas></div>
+            <div class="result-quote" id="resultQuote">“奶瓶一挥，天下无敌。”</div>
+            <div class="result-actions">
+              <button class="btn btn-primary" type="button" id="againBtn">再来一局</button>
+              <button class="btn btn-secondary" type="button" id="changeBtn">换个角色</button>
+              <button class="btn btn-ghost" type="button" id="homeBtn">回首页</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 触屏控制 -->
+        <div class="touch-controls" id="touchControls" aria-hidden="true">
+          <div class="touch-cluster touch-left">
+            <button class="touch-btn" type="button" data-code="KeyA" aria-label="向左移动">◀</button>
+            <button class="touch-btn" type="button" data-code="KeyD" aria-label="向右移动">▶</button>
+            <button class="touch-btn touch-jump" type="button" data-code="KeyW" aria-label="跳跃">跳</button>
+            <button class="touch-btn touch-block" type="button" data-code="KeyS" aria-label="防御">防</button>
+          </div>
+          <div class="touch-cluster touch-right">
+            <button class="touch-btn touch-attack" type="button" data-code="KeyF" aria-label="敲击">敲</button>
+            <button class="touch-btn touch-shoot" type="button" data-code="KeyG" aria-label="奶弹">奶</button>
+            <button class="touch-btn touch-special" type="button" data-code="KeyR" aria-label="超级奶炮">大</button>
+          </div>
+        </div>
+
+        <button class="pause-fab" id="pauseFab" type="button" aria-label="暂停游戏" title="暂停游戏">Ⅱ</button>
+
+        <div class="rotate-hint">📱 把手机横过来，舞台会更大哦～</div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <div class="footer-keys">
+        <span class="fk fk-p1">P1</span> A D 移动 · W 跳跃/二段跳 · S 防御 · F 连击 · G 奶弹 · R 大招
+        <span class="footer-sep">|</span>
+        <span class="fk fk-p2">P2</span> ← → 移动 · ↑ 跳跃/二段跳 · ↓ 防御 · K 连击 · L 奶弹 · O 大招
+      </div>
+      <div class="footer-note">纯静态网页小游戏 · 无需联网 · 建议戴上耳机 🎧</div>
+    </footer>
+  </main>
+
+  <div class="rotate-gate" id="rotateGate" role="dialog" aria-modal="true" aria-labelledby="rotateGateTitle">
+    <div class="rotate-card">
+      <div class="rotate-phone" aria-hidden="true">📱</div>
+      <div class="eyebrow">READY TO BATTLE</div>
+      <h2 id="rotateGateTitle">把手机横过来嘛～</h2>
+      <p>横屏的舞台更大，<br>按钮也会更好按哦。</p>
+      <div class="rotate-arrow" aria-hidden="true">↻</div>
+      <button class="btn btn-primary" type="button" id="portraitPlayBtn">我就竖着玩</button>
+    </div>
+  </div>
+
+  <script src="js/audio.js?v=5"></script>
+  <script src="js/babies.js?v=5"></script>
+  <script src="js/game.js?v=5"></script>
+</body>
+</html>
